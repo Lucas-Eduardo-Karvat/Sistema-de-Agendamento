@@ -51,4 +51,22 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
 
     // Trava de conflito: o mesmo médico não pode ter 2 exames confirmados no mesmo horário
     boolean existsByMedicoIdAndDataConfirmadaAndStatus(Long medicoId, OffsetDateTime dataConfirmada, String status);
+
+    // ---- Disponibilidade da agenda ----
+    // Um horário ocupado (CONFIRMADO/CONCLUIDO) fica bloqueado para qualquer outro paciente
+    boolean existsByDataConfirmadaAndStatusIn(OffsetDateTime dataConfirmada, Collection<String> status);
+
+    // Mesma checagem ignorando um agendamento (ao remarcar/confirmar, o próprio não conta como conflito)
+    boolean existsByDataConfirmadaAndStatusInAndIdNot(OffsetDateTime dataConfirmada, Collection<String> status, Long id);
+
+    // Datas ocupadas num intervalo [inicio, fim) — usado para montar a grade de horários
+    @Query("SELECT a.dataConfirmada FROM Agendamento a WHERE a.status IN :status " +
+           "AND a.dataConfirmada >= :inicio AND a.dataConfirmada < :fim")
+    List<OffsetDateTime> findDatasConfirmadasEntre(@Param("status") Collection<String> status,
+                                                   @Param("inicio") OffsetDateTime inicio,
+                                                   @Param("fim") OffsetDateTime fim);
+
+    @Query("SELECT a.dataConfirmada FROM Agendamento a WHERE a.status IN :status AND a.dataConfirmada >= :inicio")
+    List<OffsetDateTime> findDatasConfirmadasAPartirDe(@Param("status") Collection<String> status,
+                                                       @Param("inicio") OffsetDateTime inicio);
 }
