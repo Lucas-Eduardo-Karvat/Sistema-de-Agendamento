@@ -1,0 +1,279 @@
+.novo-exame-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---------- Passos + barra de progresso ---------- */
+.progresso {
+  scroll-margin-top: 6rem; /* respeita o header fixo */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-sm);
+  color: var(--color-slate-600);
+  text-align: left;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.step:disabled {
+  cursor: default;
+}
+
+.step:not(:disabled):hover {
+  border-color: var(--color-primary);
+}
+
+.step span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--color-slate-200);
+  color: var(--color-slate-600);
+  font-weight: 700;
+}
+
+.step small {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.step.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.step.active span,
+.step.done span {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.step.done {
+  color: var(--color-primary);
+}
+
+.progress-bar {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-slate-200);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  /* --etapa vai de 1 a 4: 25%, 50%, 75% e 100% */
+  width: calc(var(--etapa, 1) * 25%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width 0.4s ease;
+}
+
+.progress-status {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-slate-600);
+}
+
+/* ---------- Tela da etapa ---------- */
+.etapa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 24rem;
+  padding: 1.75rem;
+}
+
+.etapa-cabecalho h2 {
+  margin: 0 0 0.35rem;
+  outline: none;
+}
+
+.etapa-cabecalho p {
+  margin: 0;
+}
+
+.etapa-acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.9rem;
+}
+
+.option-button {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-sm);
+  background: var(--color-slate-100);
+  text-align: left;
+  color: var(--color-slate-800);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.option-button:hover {
+  border-color: var(--color-primary);
+}
+
+.option-button.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.option-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 5rem;
+}
+
+.option-card small {
+  color: var(--color-slate-600);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+/* ---------- Dependente ---------- */
+.dependente-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-sm);
+  background: var(--color-slate-100);
+}
+
+.dependente-form-acoes {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Datas (calendário e horários: estilos em components/Agenda.css) ---------- */
+.opcao-limpar {
+  margin: -0.4rem 0 0.75rem;
+  font-size: 0.8rem;
+}
+
+/* No assistente o calendário fica numa coluna de largura fixa (sem isso os dias viram quadrados enormes) */
+.etapa-card .agd-seletor {
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+}
+
+/* ---------- Resumo ---------- */
+.etapa-contexto,
+.resumo {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.etapa-contexto {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.etapa-contexto > div,
+.resumo > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--color-slate-100);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-slate-200);
+}
+
+.etapa-contexto dt,
+.resumo dt {
+  color: var(--color-slate-600);
+}
+
+.etapa-contexto dd,
+.resumo dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-slate-900);
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .etapa-card .agd-seletor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progresso {
+    scroll-margin-top: 11rem; /* header fica mais alto no celular */
+  }
+
+  .progress-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .step {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.6rem 0.3rem;
+    text-align: center;
+  }
+
+  .step small {
+    font-size: 0.65rem;
+  }
+
+  .etapa-card {
+    padding: 1.1rem;
+    min-height: 0;
+  }
+
+  .dependente-form,
+  .etapa-contexto {
+    grid-template-columns: 1fr;
+  }
+
+  .etapa-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .etapa-acoes .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar-fill {
+    transition: none;
+  }
+}
