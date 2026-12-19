@@ -1,0 +1,19 @@
+# Sistemas Operacionais / Editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Variáveis de ambiente locais
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
