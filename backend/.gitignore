@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Variáveis de ambiente locais ###
+.env
+.env.local
+.env.*.local

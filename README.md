@@ -260,6 +260,7 @@ Sistema-de-Agendamento/
 ├── .gitignore                        # Regras globais de exclusão (SO, IDEs, .env, logs)
 ├── README.md                         # Documentação completa do projeto (este arquivo)
 ├── backend/                          # API REST em Java 21 + Spring Boot 4.1.1
+│   ├── .env.example                  # Modelo de variáveis de ambiente do back-end
 │   ├── AGENDA-DISPONIBILIDADE.md     # Guia detalhado do módulo de disponibilidade da agenda
 │   ├── README.md                     # Relatório técnico do back-end
 │   ├── compose.yaml                  # PostgreSQL 16 via Docker Compose
@@ -748,37 +749,35 @@ Isso iniciará o container `postgres:16` na porta `5432` com o banco `agendament
 
 ### 3. Executar o Back-end (Spring Boot)
 
-Ainda dentro da pasta `backend/`, aponte as variáveis de ambiente para o banco local e inicie a API:
+Ainda dentro da pasta `backend/`, copie o modelo de variáveis de ambiente (o Spring Boot carrega `backend/.env` automaticamente via `spring.config.import`) e inicie a API:
 
 ```bash
-export DB_URL="jdbc:postgresql://localhost:5432/agendamento_db"
-export DB_USER="postgres"
-export DB_PASSWORD="teste123"
-export API_SECURITY_TOKEN_SECRET="chave-local-de-desenvolvimento-com-32-chars"
-
+cp .env.example .env
+# Edite o .env caso queira alterar banco, porta, CORS ou chave JWT
 ./mvnw spring-boot:run
 ```
 
 > **Windows (PowerShell):**
 > ```powershell
-> $env:DB_URL="jdbc:postgresql://localhost:5432/agendamento_db"
-> $env:DB_USER="postgres"
-> $env:DB_PASSWORD="teste123"
-> $env:API_SECURITY_TOKEN_SECRET="chave-local-de-desenvolvimento-com-32-chars"
+> Copy-Item .env.example .env
 > .\mvnw.cmd spring-boot:run
 > ```
 
 Na inicialização, o **Flyway** executa automaticamente todas as migrations (`V1` a `V8`) e a API fica disponível em **`http://localhost:8080`**.
 
-#### Variáveis de Ambiente do Back-end
+#### Variáveis de Ambiente do Back-end (`backend/.env`)
 
-| Variável | Descrição | Exemplo Local |
+| Variável | Padrão Local | Descrição |
 |---|---|---|
-| `DB_URL` | URL JDBC do PostgreSQL | `jdbc:postgresql://localhost:5432/agendamento_db` |
-| `DB_USER` | Usuário do banco de dados | `postgres` |
-| `DB_PASSWORD` | Senha do banco de dados | `teste123` |
-| `API_SECURITY_TOKEN_SECRET` | Chave HMAC-SHA para assinatura JWT (mínimo 32 caracteres) | *(string aleatória segura)* |
-| `SPRING_PROFILES_ACTIVE` | Profile Spring ativo (`dev` ativa os seeders automáticos) | `dev` *(não usar em produção)* |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/agendamento_db` | URL JDBC do PostgreSQL |
+| `DB_USER` | `postgres` | Usuário do banco de dados |
+| `DB_PASSWORD` | `teste123` | Senha do banco de dados |
+| `SERVER_PORT` | `8080` | Porta HTTP da API |
+| `SPRING_PROFILES_ACTIVE` | `dev` | Profile Spring ativo (`dev` ativa seeders; usar `prod` em produção) |
+| `API_SECURITY_TOKEN_SECRET` | *(chave local)* | Chave HMAC-SHA para assinatura JWT (mínimo 32 caracteres) |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:*,http://127.0.0.1:*` | Origens permitidas no CORS separadas por vírgula |
+| `APP_DEV_ADMIN_SENHA` | `admin123` | Senha inicial do admin criado no profile `dev` |
+| `APP_DEV_RECEPCAO_SENHA` | `recepcao123` | Senha inicial da recepção criada no profile `dev` |
 
 ### 4. Executar o Front-end (React + Vite)
 
@@ -823,9 +822,9 @@ Com o profile `dev` ativo (padrão local), `DevAdminSeeder` e `DevDataSeeder` cr
 Contas de **Paciente** podem ser criadas livremente pela tela **Entrar → Criar conta** (`POST /api/usuarios`).
 
 > ⚠️ **Boas práticas para ambiente de produção:**
-> - **Nunca** execute em produção com `spring.profiles.active=dev`.
-> - Configure `DB_URL`, `DB_USER`, `DB_PASSWORD` e `API_SECURITY_TOKEN_SECRET` exclusivamente via variáveis de ambiente/secrets do provedor (e rotacione quaisquer credenciais que já tenham sido usadas em testes).
-> - Atualize `SecurityConfig.corsConfigurationSource()` para liberar o domínio oficial do front-end (por padrão, apenas `http://localhost:*` e `http://127.0.0.1:*` são permitidos).
+> - **Nunca** execute em produção com `SPRING_PROFILES_ACTIVE=dev`.
+> - Configure `DB_URL`, `DB_USER`, `DB_PASSWORD`, `API_SECURITY_TOKEN_SECRET` e `CORS_ALLOWED_ORIGINS` exclusivamente via variáveis de ambiente/secrets do provedor (nunca versione o arquivo `.env`).
+> - Defina `CORS_ALLOWED_ORIGINS` com o domínio oficial do front-end (ex.: `https://seu-app.vercel.app`).
 
 ---
 
